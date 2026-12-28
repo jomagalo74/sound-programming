@@ -6,7 +6,7 @@ Static inspection of the historical patch identifies microphone capture, local s
 
 ## Usage
 
-Install NumPy and run `python -m unittest -v` in this directory. Use `render(source, sample_rate, duration, grain_ms=80, density=30, semitones=0, position=.5, jitter=.1, spread=1, seed=0)`. Source is a finite mono NumPy array; output is stereo floating point. Position and jitter are fractions of source length. Density is grains per second. Spread ranges from mono center (0) to full stereo (1). Output uses overlap-weight normalization with a floor of one; no limiter is applied.
+Install with `pip install -r requirements.txt` and run `python -m unittest -v` in this directory. Run `python demo.py` to generate `source.wav` and `granular.wav`, or listen to the [committed examples](../../../examples/granular-synthesis). Use `render(source, sample_rate, duration, grain_ms=80, density=30, semitones=0, position=.5, jitter=.1, spread=1, seed=0)`. Source is a finite mono NumPy array; output is stereo floating point. Position and jitter are fractions of source length. Density is grains per second. Spread ranges from mono center (0) to full stereo (1). Output uses overlap-weight normalization with a floor of one; no limiter is applied. When the end of the buffer cuts a grain, the output gets a fade-out of up to 10 ms to avoid a click.
 
 ## Limitations
 
@@ -14,7 +14,7 @@ Offline only; no live recording, GUI, anti-aliasing for upward pitch shifts, or 
 
 ## Validation
 
-The unit tests in this folder run in [continuous integration](../../../.github/workflows/ci.yml) on every push.
+The unit tests in this folder run in [continuous integration](../../../.github/workflows/ci.yml) on every push; the demo output is also rendered there and checked with [`tools/media-qa`](../../../tools/media-qa) (format, clipping, DC offset, dropouts).
 
 ## Historical source
 

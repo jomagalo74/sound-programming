@@ -18,14 +18,22 @@ def render(source, sample_rate, duration, grain_ms=80, density=30,
     out = np.zeros((n,2)); weight = np.zeros(n)
     window = np.hanning(g)
     offsets = np.arange(g)*2**(semitones/12)
+    truncated = False
     for k in range(int(np.ceil(n/hop))):
         start = round(k*hop)
         length = min(g,n-start)
         if length<=0: continue
+        truncated |= length<g
         pos = ((position+rng.uniform(-jitter,jitter))*len(x)+offsets[:length])%len(x)
         i = np.floor(pos).astype(int); frac = pos-i
         grain = (x[i]*(1-frac)+x[(i+1)%len(x)]*frac)*window[:length]
         angle = (1+rng.uniform(-spread,spread))*np.pi/4
         out[start:start+length] += grain[:,None]*[np.cos(angle),np.sin(angle)]
         weight[start:start+length] += window[:length]
-    return out/np.maximum(weight,1)[:,None]
+    out /= np.maximum(weight,1)[:,None]
+    if truncated:
+        # A grain cut by the end of the buffer stops mid-window, which clicks.
+        # Fade after normalization, so dense textures cannot undo the ramp.
+        fade = min(n,g//2,round(.01*sample_rate))
+        out[n-fade:] *= np.cos(np.pi/2*np.arange(1,fade+1)/fade)[:,None]**2
+    return out
