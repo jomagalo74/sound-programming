@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+*.wav
+!examples/**/*.wav
+.DS_Store
+._*
