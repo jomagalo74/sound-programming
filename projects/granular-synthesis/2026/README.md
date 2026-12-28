@@ -10,7 +10,7 @@ Install with `pip install -r requirements.txt` and run `python -m unittest -v` i
 
 ## Limitations
 
-Offline only; no live recording, GUI, anti-aliasing for upward pitch shifts, or historical patch equivalence claim. The original patch is now published in the archive with its embedded audio tables removed. AI-assisted code awaits José's review.
+Offline only; no live recording, GUI, anti-aliasing for upward pitch shifts, or historical patch equivalence claim. The original patch is now published in the archive with its embedded audio tables removed.
 
 ## Validation
 

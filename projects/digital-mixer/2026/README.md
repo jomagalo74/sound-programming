@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python -m unittest -v
 ```
 
-Equal-length mono inputs, configurable gain and constant-power pan, mute/solo, two pre-fader post-EQ auxiliary buses, stereo output and peak/RMS/overload diagnostics. EQ uses dry-plus-filter stages, not calibrated parametric shelves. No GUI, live input, streaming state, limiter or granular synthesis. Original patches have not been run again in 2026. AI-assisted implementation awaits José's review.
+Equal-length mono inputs, configurable gain and constant-power pan, mute/solo, two pre-fader post-EQ auxiliary buses, stereo output and peak/RMS/overload diagnostics. EQ uses dry-plus-filter stages, not calibrated parametric shelves. No GUI, live input, streaming state, limiter or granular synthesis. Original patches have not been run again in 2026.
 
 ## Validation
 

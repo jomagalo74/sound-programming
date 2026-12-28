@@ -4,7 +4,7 @@ AI-assisted independent offline reference implementation for José Manuel Garcí
 
 Install with `pip install -r requirements.txt`. Run `python -m unittest -v`. Call `freeze(signal, sample_rate, position, duration, mode="spectral")`, where position and duration are in seconds. The alternative mode is "granular". Run `python demo.py` to generate synthetic examples.
 
-Limitations: mono, offline, fixed freeze position, no live capture or transient preservation. Spectral phase estimation may produce artifacts for complex signals. Output is not peak-normalized. Author review remains pending.
+Limitations: mono, offline, fixed freeze position, no live capture or transient preservation. Spectral phase estimation may produce artifacts for complex signals. Output is not peak-normalized.
 
 ## Validation
 
