@@ -1,0 +1,16 @@
+#N canvas 513 114 590 371 10;
+#X obj 135 47 inlet;
+#X obj 136 97 osc~;
+#X obj 226 165 sig~;
+#X obj 159 200 *~;
+#X obj 158 242 dac~;
+#X obj 238 85 cnv 15 200 60 empty empty empty 20 12 0 14 -233017 -66577
+0;
+#X obj 266 106 hsl 128 15 0 1 0 0 empty empty Volume -2 -8 0 10 -262144
+-1 -1 0 1;
+#X connect 0 0 1 0;
+#X connect 1 0 3 0;
+#X connect 2 0 3 1;
+#X connect 3 0 4 0;
+#X connect 3 0 4 1;
+#X connect 6 0 2 0;

@@ -1,0 +1,57 @@
+#N canvas 489 48 774 405 10;
+#X obj 80 10 bng 15 250 50 0 empty empty Carica_soundfile 17 7 0 10
+-257985 -1 -1;
+#X obj 80 55 openpanel;
+#X msg 80 89 read -resize \$1 array1;
+#N canvas 0 22 450 300 (subpatch) 0;
+#X array array1 352792 float 2;
+#X coords 0 1 352792 -1 200 140 1;
+#X restore 512 31 graph;
+#X obj 222 302 tabread4~ array1;
+#X obj 353 350 writesf~;
+#X obj 352 196 bng 15 250 50 0 empty empty registra_evento_in_file
+17 7 0 10 -258113 -1 -1;
+#X obj 353 229 t b b;
+#X msg 347 274 start;
+#X msg 405 309 stop;
+#X obj 79 123 soundfiler;
+#X msg 397 275 open qqq.wav;
+#X obj 222 354 dac~;
+#X obj 86 256 phasor~;
+#X obj 78 157 expr 44100 / $f1;
+#X floatatom 78 186 5 0 0 0 - - -;
+#X obj 89 286 *~;
+#X obj 27 45 bng 15 250 50 0 empty empty Loop 17 7 0 10 -4034 -1 -1
+;
+#X obj 317 109 line \$1 10;
+#X obj 286 25 bng 15 250 50 0 empty empty Frenata_in_5_s 17 7 0 10
+-258113 -1 -1;
+#X obj 38 178 f;
+#X obj 287 50 f;
+#X msg 316 81 \$1 \, 0 5000;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 2 0 10 0;
+#X connect 4 0 5 0;
+#X connect 4 0 12 0;
+#X connect 4 0 12 1;
+#X connect 6 0 7 0;
+#X connect 7 0 8 0;
+#X connect 7 1 11 0;
+#X connect 8 0 5 0;
+#X connect 9 0 5 0;
+#X connect 10 0 14 0;
+#X connect 10 0 16 1;
+#X connect 11 0 5 0;
+#X connect 13 0 16 0;
+#X connect 14 0 15 0;
+#X connect 14 0 20 1;
+#X connect 14 0 21 1;
+#X connect 15 0 13 0;
+#X connect 16 0 4 0;
+#X connect 17 0 20 0;
+#X connect 18 0 13 0;
+#X connect 19 0 21 0;
+#X connect 20 0 13 0;
+#X connect 21 0 22 0;
+#X connect 22 0 18 0;

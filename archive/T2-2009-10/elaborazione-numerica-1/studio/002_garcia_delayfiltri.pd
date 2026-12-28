@@ -1,0 +1,94 @@
+#N canvas 4 22 1276 756 10;
+#X obj 79 266 adc~;
+#X obj 585 679 dac~;
+#X msg 27 -11 \; pd dsp 1;
+#X msg 29 30 \; pd dsp 0;
+#X obj 81 488 lop~;
+#N canvas 0 22 450 300 (subpatch) 0;
+#X array samp1 44100 float 3;
+#X coords 0 1 44099 -1 200 140 1;
+#X restore 891 101 graph;
+#X obj 889 25 adc~;
+#X obj 890 53 tabwrite~ samp1;
+#X obj 336 210 tabread~ samp1;
+#X obj 337 143 phasor~;
+#X floatatom 337 113 5 0 0 0 - - -;
+#X obj 862 25 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X obj 339 273 *~;
+#X obj 336 176 *~ 44100;
+#X msg 353 241 1;
+#X msg 386 240 0;
+#X obj 106 448 hsl 128 15 0.1 16000 1 0 empty empty Freq._taglio -2
+-8 0 10 -262144 -1 -1 9000 1;
+#X obj 340 488 lop~;
+#X obj 365 448 hsl 128 15 0.1 16000 1 0 empty empty Freq._taglio -2
+-8 0 10 -262144 -1 -1 9100 1;
+#X obj 434 572 *~;
+#X obj 471 526 hsl 128 15 0 1 0 0 empty empty empty -2 -8 0 10 -262144
+-1 -1 10900 1;
+#X obj 929 315 dll;
+#X obj 667 203 tabread~ samp1;
+#X obj 668 136 phasor~;
+#X floatatom 668 106 5 0 0 0 - - -;
+#X obj 670 266 *~;
+#X obj 667 169 *~ 44100;
+#X msg 684 234 1;
+#X msg 717 233 0;
+#X obj 673 495 lop~;
+#X obj 698 455 hsl 128 15 0.1 16000 1 0 empty empty Freq._taglio -2
+-8 0 10 -262144 -1 -1 9600 1;
+#X obj 767 579 *~;
+#X obj 804 533 hsl 128 15 0 1 0 0 empty empty empty -2 -8 0 10 -262144
+-1 -1 10400 1;
+#X obj 163 583 *~;
+#X obj 200 537 hsl 128 15 0 1 0 0 empty empty empty -2 -8 0 10 -262144
+-1 -1 7200 1;
+#X obj 930 269 adc~;
+#X obj 976 488 lop~;
+#X obj 1001 448 hsl 128 15 0.1 16000 1 0 empty empty Freq._taglio -2
+-8 0 10 -262144 -1 -1 7600 1;
+#X obj 1058 583 *~;
+#X obj 1095 537 hsl 128 15 0 1 0 0 empty empty empty -2 -8 0 10 -262144
+-1 -1 9100 1;
+#X obj 338 320 dll;
+#X obj 78 320 dll 2000;
+#X obj 662 317 dll;
+#X connect 0 0 41 0;
+#X connect 4 0 33 0;
+#X connect 6 0 7 0;
+#X connect 8 0 12 0;
+#X connect 9 0 13 0;
+#X connect 10 0 9 0;
+#X connect 11 0 7 0;
+#X connect 12 0 40 0;
+#X connect 13 0 8 0;
+#X connect 14 0 12 1;
+#X connect 15 0 12 1;
+#X connect 16 0 4 1;
+#X connect 17 0 19 0;
+#X connect 18 0 17 1;
+#X connect 19 0 1 0;
+#X connect 20 0 19 1;
+#X connect 21 0 36 0;
+#X connect 22 0 25 0;
+#X connect 23 0 26 0;
+#X connect 24 0 23 0;
+#X connect 25 0 42 0;
+#X connect 26 0 22 0;
+#X connect 27 0 25 1;
+#X connect 28 0 25 1;
+#X connect 29 0 31 0;
+#X connect 30 0 29 1;
+#X connect 31 0 1 1;
+#X connect 32 0 31 1;
+#X connect 33 0 1 0;
+#X connect 34 0 33 1;
+#X connect 35 0 21 0;
+#X connect 36 0 38 0;
+#X connect 37 0 36 1;
+#X connect 38 0 1 1;
+#X connect 39 0 38 1;
+#X connect 40 0 17 0;
+#X connect 41 0 4 0;
+#X connect 42 0 29 0;

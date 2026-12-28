@@ -1,0 +1,20 @@
+#N canvas 736 67 464 406 10;
+#X msg 231 146 start;
+#X msg 307 192 stop;
+#X obj 230 229 writesf~;
+#X obj 184 157 adc~;
+#X obj 188 261 dac~;
+#X msg 277 147 open qqq.wav;
+#X obj 229 82 t b b;
+#X obj 230 43 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X connect 0 0 2 0;
+#X connect 1 0 2 0;
+#X connect 3 0 2 0;
+#X connect 3 0 4 0;
+#X connect 3 1 2 0;
+#X connect 3 1 4 1;
+#X connect 5 0 2 0;
+#X connect 6 0 0 0;
+#X connect 6 1 5 0;
+#X connect 7 0 6 0;

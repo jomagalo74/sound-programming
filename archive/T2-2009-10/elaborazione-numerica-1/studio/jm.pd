@@ -1,0 +1,4 @@
+#N canvas 504 158 450 300 10;
+#X obj 170 124 oscil;
+#X floatatom 169 84 5 0 0 0 - - -;
+#X connect 1 0 0 0;

@@ -1,0 +1,24 @@
+#N canvas 4 22 1276 756 10;
+#X msg 48 105 \; pd dsp 1;
+#X msg 49 164 \; pd dsp 0;
+#X obj 514 87 channel_3;
+#X obj 153 87 channel_1;
+#X obj 333 87 channel_2;
+#X obj 50 16 bng 15 250 50 0 empty empty Carica_soundfile 17 7 0 10
+-257985 -1 -1;
+#X obj 173 16 bng 15 250 50 0 empty empty Loop 17 7 0 10 -4034 -1 -1
+;
+#X obj 224 15 bng 15 250 50 0 empty empty Frenata_in_5_s 17 7 0 10
+-258113 -1 -1;
+#X obj 151 40 openloop;
+#X obj 325 47 adc~;
+#X obj 482 2 synth;
+#X obj 701 86 master;
+#X obj 65 53 noise~;
+#X connect 5 0 8 0;
+#X connect 6 0 8 1;
+#X connect 7 0 8 2;
+#X connect 8 0 3 0;
+#X connect 9 0 4 0;
+#X connect 9 1 4 0;
+#X connect 10 0 2 0;
