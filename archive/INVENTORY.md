@@ -88,6 +88,7 @@ real portability bugs such as Max object names (`cycle`, `cycle~`) typed into Pd
 | `T2-2009-10/informatica-musicale-2/studio/effects.maxpat` | maxpat | 31 | 13 | 43 | 0 | ezdac~ | — |
 | `T2-2009-10/informatica-musicale-2/studio/record.maxpat` | maxpat | 13 | 10 | 15 | 0 | ezadc~, ezdac~ | — |
 | `T2-2009-10/linguaggi-di-programmazione/Live Performance.pd` | pd | 29 | 14 | 28 | 3 | adc~, dac~ | unresolved: graph, output~ |
+| `T2-2009-10/linguaggi-di-programmazione/accelerometer/chelli.pd` | pd | 6 | 2 | 6 | 0 | dac~ | unresolved: cycle~ |
 | `T2-2009-10/linguaggi-di-programmazione/accelerometer/digibass/Digibass.pd` | pd | 9 | 0 | 6 | 0 | — | — |
 | `T2-2009-10/linguaggi-di-programmazione/accelerometer/digibass/ardu.pd` | pd | 36 | 2 | 51 | 0 | — | signal objects without audio I/O (may be an abstraction or analysis-only patch); unresolved: autoscale, cycle~, sendOSC, stripnote |
 | `T2-2009-10/linguaggi-di-programmazione/accelerometer/digibass/channel_1.pd` | pd | 70 | 13 | 105 | 1 | — | unresolved: graph |
@@ -105,6 +106,7 @@ real portability bugs such as Max object names (`cycle`, `cycle~`) typed into Pd
 | `T2-2009-10/linguaggi-di-programmazione/accelerometer/digibass.maxpat` | maxpat | 23 | 1 | 20 | 0 | ezdac~ | — |
 | `T2-2009-10/linguaggi-di-programmazione/accelerometer/prove Digital bass sensor.pd` | pd | 8 | 0 | 14 | 0 | — | unresolved: arduino, serial |
 | `T3-2010-11/composizione-3/convolution.maxpat` | maxpat | 113 | 31 | 129 | 10 | — | — |
+| `T3-2010-11/elaborazione-numerica-2/Mixer.pd` | pd | 17 | 10 | 18 | 0 | adc~, dac~ | — |
 | `T3-2010-11/elaborazione-numerica-2/exam/01_Garcia_Spazializzazione 4 casse.pd` | pd | 55 | 34 | 65 | 2 | dac~, readsf~ | hard-coded sample-rate literal(s): 44100; unresolved: graph |
 | `T3-2010-11/elaborazione-numerica-2/exam/02-Garcia_Mixer.pd` | pd | 11 | 2 | 7 | 0 | adc~ | — |
 | `T3-2010-11/elaborazione-numerica-2/exam/channel_1.pd` | pd | 70 | 13 | 105 | 1 | — | unresolved: graph |

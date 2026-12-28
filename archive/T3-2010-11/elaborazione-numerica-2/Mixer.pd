@@ -1,0 +1,44 @@
+#N canvas 4 22 1276 756 10;
+#X obj 276 52 adc~;
+#X obj 434 490 vsl 15 128 0 100 0 0 empty empty empty 0 -9 0 10 -262144
+-1 -1 0 1;
+#X obj 373 496 vu 15 120 empty empty -1 -8 0 10 -66577 -1 1 0;
+#X obj 284 308 lop~;
+#X obj 285 192 hip~;
+#X obj 375 255 hsl 128 15 0 20000 0 0 empty empty LP_FREQ_CUTOFF -2
+-8 0 10 -262144 -1 -1 0 1;
+#X floatatom 510 255 8 0 0 0 - - -;
+#X obj 282 111 *~;
+#X obj 372 93 hsl 128 15 0 1 0 0 empty empty GAIN -2 -8 0 10 -262144
+-1 -1 0 1;
+#X obj 374 166 hsl 128 15 0 20000 0 0 empty empty HP_FREQ_CUTOFF -2
+-8 0 10 -262144 -1 -1 0 1;
+#X floatatom 508 166 8 0 0 0 - - -;
+#X obj 278 469 *~;
+#X obj 217 544 dbtorms;
+#X obj 221 500 env~;
+#X obj 284 667 dac~;
+#X obj 279 426 *~;
+#X obj 373 415 tgl 15 0 empty empty MUTE 17 7 0 10 -262144 -1 -1 0
+1;
+#X obj 161 34 noise~;
+#X floatatom 506 93 5 0 0 0 - - -;
+#X obj 654 151 bp~;
+#X connect 0 0 7 0;
+#X connect 1 0 11 1;
+#X connect 3 0 15 0;
+#X connect 4 0 3 0;
+#X connect 5 0 6 0;
+#X connect 5 0 3 1;
+#X connect 7 0 4 0;
+#X connect 8 0 7 1;
+#X connect 8 0 18 0;
+#X connect 9 0 10 0;
+#X connect 9 0 4 1;
+#X connect 11 0 13 0;
+#X connect 11 0 14 0;
+#X connect 12 0 2 0;
+#X connect 13 0 12 0;
+#X connect 15 0 11 0;
+#X connect 16 0 15 1;
+#X connect 17 0 7 0;

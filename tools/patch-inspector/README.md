@@ -28,7 +28,7 @@ it falls out of date.
 
 ## What it found in the 2008–2011 archive
 
-Running it over the 128 archived patches surfaced real issues, not just counts:
+Running it over the 132 archived patches surfaced real issues, not just counts:
 
 - Max object names inside Pd patches (`cycle`, `cycle~`), which Pd cannot create;
 - objects from external libraries that a plain Pd vanilla install lacks (`unsig~`, `pink~`, Gem, `sendOSC`, `comport`);

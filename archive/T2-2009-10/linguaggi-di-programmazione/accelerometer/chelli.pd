@@ -1,0 +1,13 @@
+#N canvas 613 139 497 450 10;
+#X obj 118 136 print;
+#X obj 182 203 cycle~;
+#X obj 179 108 * 5;
+#X obj 185 156 + 500;
+#X obj 171 263 dac~;
+#X obj 145 63 comport 2 115200;
+#X connect 1 0 4 0;
+#X connect 1 0 4 1;
+#X connect 2 0 3 0;
+#X connect 3 0 1 0;
+#X connect 5 0 0 0;
+#X connect 5 0 2 0;

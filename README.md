@@ -6,7 +6,7 @@ Audio programming, digital signal processing and media validation by José Manue
 
 This repository brings together three things:
 
-1. **[archive/](archive)**: 128 original Max/MSP and Pure Data patches from my Music and New
+1. **[archive/](archive)**: 132 original Max/MSP and Pure Data patches from my Music and New
    Technologies degree at the Conservatorio "Luigi Cherubini" in Florence (2008–2011).
 2. **[projects/](projects)**: 2026 Python reference implementations of the techniques in those
    patches, each with unit tests and, where useful, a demo that renders audio.
@@ -31,10 +31,10 @@ inventory matches the patches.
 | --- | --- | --- |
 | [Digital filters](projects/digital-filters/2026) | Butterworth SOS filters, peaking EQ, frequency response | T2 Max FIR/IIR/biquad filters |
 | [Sound freeze](projects/sound-freeze/2026) | Granular and spectral freeze | T2 Pd freeze patches |
-| [Digibass](projects/digibass/2026) | Accelerometer-to-synth mapping with simulated sensor data | T2 Arduino + Pd instrument |
+| [Digibass](projects/digibass/2026) | Accelerometer-to-synth mapping with simulated sensor data | T2 Arduino + Pd instrument (group project) |
 | [Digital mixer](projects/digital-mixer/2026) | Gain, EQ, constant-power pan, mute/solo, aux buses, metering | T3 Pd exam mixer |
 | [Granular synthesis](projects/granular-synthesis/2026) | Windowed grains, interpolation, transposition, stereo spread | T3 Pd exam sampler |
-| [Quadraphonic spatialization](projects/quadraphonic-spatialization/2026) | Four-speaker pair-wise constant-power panning | T3 Pd four-speaker exam patch |
+| [Quadraphonic spatialization](projects/quadraphonic-spatialization/2026) | Four-speaker pair-wise constant-power panning | T3 Pd four-speaker patch (group work) |
 | [Phase vocoder](projects/phase-vocoder/2026) | STFT, phase propagation, time stretching | T3 MSP pfft phase vocoder |
 | [Channel vocoder](projects/channel-vocoder/2026) | Band-pass filter banks, envelope following | T3 MSP channel vocoder |
 
@@ -53,9 +53,9 @@ with media-qa and regenerates the patch inventory. Each project can also be test
 
 ## Authorship
 
-- The patches in `archive/` are my coursework. Teachers' lesson patches and classmates' work were
-  left out; the files that are adapted from tutorials or were shared with classmates are listed
-  in the archive README.
+- The patches in `archive/` are my coursework: personal studies, exams and two group projects
+  (Digibass and the four-speaker spatialization). Teachers' lesson patches and classmates' own
+  work were left out; group work and files adapted from tutorials are listed in the archive README.
 - The Python code in `projects/` and `tools/` was written in 2026 with AI assistance, under my
   direction and with automated tests. It is a new implementation, not a numerical port of the
   patches.

@@ -14,4 +14,4 @@ The unit tests in this folder run in [continuous integration](../../../.github/w
 
 ## Historical source
 
-Original coursework this prototype is based on: [`accelerometer/`](../../../archive/T2-2009-10/linguaggi-di-programmazione/accelerometer/). See the [archive](../../../archive) for context.
+Original coursework this prototype is based on (a group project): [`accelerometer/`](../../../archive/T2-2009-10/linguaggi-di-programmazione/accelerometer/). See the [archive](../../../archive) for context.

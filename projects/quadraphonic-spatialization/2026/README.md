@@ -18,4 +18,4 @@ The unit tests in this folder run in [continuous integration](../../../.github/w
 
 ## Historical source
 
-Original coursework this prototype is based on: [`01_Garcia_Spazializzazione 4 casse.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/01_Garcia_Spazializzazione%204%20casse.pd). See the [archive](../../../archive) for context.
+Original coursework this prototype is based on (group work): [`01_Garcia_Spazializzazione 4 casse.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/01_Garcia_Spazializzazione%204%20casse.pd). See the [archive](../../../archive) for context.

@@ -19,4 +19,4 @@ The unit tests in this folder run in [continuous integration](../../../.github/w
 
 ## Historical source
 
-Original coursework this prototype is based on: [`02-Garcia_Mixer.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/02-Garcia_Mixer.pd). See the [archive](../../../archive) for context.
+Original coursework this prototype is based on: [`02-Garcia_Mixer.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/02-Garcia_Mixer.pd), [`Mixer.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/Mixer.pd). See the [archive](../../../archive) for context.
