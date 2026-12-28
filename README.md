@@ -2,41 +2,32 @@
 
 Audio programming, computer music and digital signal processing — José Manuel García López.
 
-This portfolio is being assembled from original projects and studies developed during my Music and New Technologies training at the Conservatorio di Firenze, Italy, alongside subsequent technical exploration.
+This portfolio connects Music and New Technologies studies at the Conservatorio di Firenze with contemporary DSP and audio evaluation workflows. The 2026 reference implementations are new AI-assisted prototypes, not verified ports or claims of independently authored historical code.
 
-## Scope
+## 2026 project collection
 
-The initial collection will focus on Max/MSP and Pure Data, with projects selected for their technical relevance, authorship and reproducibility.
-
-| Candidate project area | Technical focus |
+| Project | Technical focus |
 | --- | --- |
-| Spectral processing | FFT-based analysis and sound transformation |
-| Vocoders | Signal analysis, filter banks and resynthesis |
-| Granular processing | Buffer manipulation and time-domain transformation |
-| Spatial audio | Multichannel routing and spatial control |
-| Interactive instruments | Sensor-driven audio and hardware/software integration |
-| Synthesis and effects | Oscillators, filters, delay lines and modulation |
+| [Digital Audio Mixer](projects/digital-mixer/2026) | Gain, EQ, stereo panning, auxiliary routing |
+| [Granular Synthesis](projects/granular-synthesis/2026) | Windowed grains, interpolation, transposition |
+| [Quadraphonic Spatialization](projects/quadraphonic-spatialization/2026) | Four-channel constant-power panning |
+| [Channel Vocoder](projects/channel-vocoder/2026) | Filter banks, envelope extraction, resynthesis |
+| [Phase Vocoder](projects/phase-vocoder/2026) | STFT, phase propagation, time stretching |
+| [Sound Freeze](projects/sound-freeze/2026) | Granular and spectral freeze |
+| [Digibass](projects/digibass/2026) | Simulated sensor-driven additive synthesis |
+| [Digital Filter Collection](projects/digital-filters/2026) | IIR filters, parametric EQ, frequency response |
+| [Audio Validation Toolkit](projects/audio-validation/2026) | WAV metrics, format checks, JSON reports |
 
-These are candidate areas, not a list of released or validated implementations. Source files will be added after review.
+## Status and reproducibility
 
-## Project documentation standard
+All nine initial prototypes are published with source, dependencies, documentation and test code. Six mixer tests were executed successfully during its initial development; execution of the remaining suites is pending. Most projects include synthetic demonstration generators; rendered media and listening evaluations are not yet published. All implementations require author review. The historical Max/MSP and Pure Data sources are not yet published and will be curated separately after attribution and dependency review.
 
-Each selected project will include, where applicable:
+## Next steps
 
-- Original source files and attribution
-- Technical objective and signal-flow architecture
-- Software requirements and dependencies
-- Setup and usage instructions
-- Example inputs and outputs
-- Validation procedure, observed results and known limitations
-- Academic context and subsequent modifications
-
-## Development direction
-
-Future work will explore Python implementations of selected DSP techniques and reproducible checks for audio and multimedia outputs. Historical coursework and newly developed implementations will be clearly distinguished.
-
-## Status
-
-Portfolio initialization. Original patches are not yet published. No runtime validation is claimed at this stage.
+- Execute all tests and correct failures.
+- Publish reproducible demonstration media and measured results.
+- Review historical source authorship and compare original and modern implementations.
+- Improve documentation, dependency management and continuous integration.
+- Explore real-time processing and physical sensor integration where appropriate.
 
 [Professional profile](https://github.com/jomagalo74)
