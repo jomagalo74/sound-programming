@@ -11,4 +11,12 @@ pip install -r requirements.txt
 python -m unittest -v
 ```
 
-Equal-length mono inputs, configurable gain and constant-power pan, mute/solo, two pre-fader post-EQ auxiliary buses, stereo output and peak/RMS/overload diagnostics. EQ uses dry-plus-filter stages, not calibrated parametric shelves. Six tests passed locally, including checks at 44.1, 48 and 96 kHz. No GUI, live input, streaming state, limiter or granular synthesis. Original patches have not been runtime validated; attribution review is pending. AI-assisted implementation awaits José's review.
+Equal-length mono inputs, configurable gain and constant-power pan, mute/solo, two pre-fader post-EQ auxiliary buses, stereo output and peak/RMS/overload diagnostics. EQ uses dry-plus-filter stages, not calibrated parametric shelves. No GUI, live input, streaming state, limiter or granular synthesis. Original patches have not been run again in 2026. AI-assisted implementation awaits José's review.
+
+## Validation
+
+The unit tests in this folder run in [continuous integration](../../../.github/workflows/ci.yml) on every push.
+
+## Historical source
+
+Original coursework this prototype is based on: [`02-Garcia_Mixer.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/02-Garcia_Mixer.pd). See the [archive](../../../archive) for context.

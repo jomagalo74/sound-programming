@@ -1,33 +1,64 @@
 # Sound Programming
 
-Audio programming, computer music and digital signal processing — José Manuel García López.
+[![CI](https://github.com/jomagalo74/sound-programming/actions/workflows/ci.yml/badge.svg)](https://github.com/jomagalo74/sound-programming/actions/workflows/ci.yml)
 
-This portfolio connects Music and New Technologies studies at the Conservatorio di Firenze with contemporary DSP and audio evaluation workflows. The 2026 reference implementations are new AI-assisted prototypes, not verified ports or claims of independently authored historical code.
+Audio programming, digital signal processing and media validation by José Manuel García López.
 
-## 2026 project collection
+This repository brings together three things:
 
-| Project | Technical focus |
+1. **[archive/](archive)**: 128 original Max/MSP and Pure Data patches from my Music and New
+   Technologies degree at the Conservatorio "Luigi Cherubini" in Florence (2008–2011).
+2. **[projects/](projects)**: 2026 Python reference implementations of the techniques in those
+   patches, each with unit tests and, where useful, a demo that renders audio.
+3. **[tools/](tools)**: media tooling used to check both of the above: a static analyzer for
+   Pd/Max patches and a pass/fail QA gate for rendered audio and video.
+
+Everything runs in [continuous integration](.github/workflows/ci.yml) on every push: all test
+suites, every demo render, media QA on the rendered files, and a check that the archive
+inventory matches the patches.
+
+## Tools
+
+| Tool | What it does |
 | --- | --- |
-| [Digital Audio Mixer](projects/digital-mixer/2026) | Gain, EQ, stereo panning, auxiliary routing |
-| [Granular Synthesis](projects/granular-synthesis/2026) | Windowed grains, interpolation, transposition |
-| [Quadraphonic Spatialization](projects/quadraphonic-spatialization/2026) | Four-channel constant-power panning |
-| [Channel Vocoder](projects/channel-vocoder/2026) | Filter banks, envelope extraction, resynthesis |
-| [Phase Vocoder](projects/phase-vocoder/2026) | STFT, phase propagation, time stretching |
-| [Sound Freeze](projects/sound-freeze/2026) | Granular and spectral freeze |
-| [Digibass](projects/digibass/2026) | Simulated sensor-driven additive synthesis |
-| [Digital Filter Collection](projects/digital-filters/2026) | IIR filters, parametric EQ, frequency response |
-| [Audio Validation Toolkit](projects/audio-validation/2026) | WAV metrics, format checks, JSON reports |
+| [patch-inspector](tools/patch-inspector) | Parses `.pd`, `.maxpat` and legacy binary `.pat` files without running them: object inventory, signal chain, subpatches, abstractions, unresolved externals, hard-coded sample rates |
+| [media-qa](tools/media-qa) | Pass/fail checks for WAV (format, clipping runs, DC offset, NaN, silence and dropouts) and for video via `ffprobe` (resolution, frame rate, audio/video duration and start offset) |
+| [audio-validation](projects/audio-validation/2026) | Descriptive WAV metrics as a JSON report: peak, RMS, full-scale fraction, DC offset, quiet frames, spectral centroid |
 
-## Status and reproducibility
+## DSP projects
 
-All nine initial prototypes are published with source, dependencies, documentation and test code. Six mixer tests were executed successfully during its initial development; execution of the remaining suites is pending. Most projects include synthetic demonstration generators; rendered media and listening evaluations are not yet published. All implementations require author review. The historical Max/MSP and Pure Data sources are not yet published and will be curated separately after attribution and dependency review.
+| Project | Technical focus | Historical source |
+| --- | --- | --- |
+| [Digital filters](projects/digital-filters/2026) | Butterworth SOS filters, peaking EQ, frequency response | T2 Max FIR/IIR/biquad filters |
+| [Sound freeze](projects/sound-freeze/2026) | Granular and spectral freeze | T2 Pd freeze patches |
+| [Digibass](projects/digibass/2026) | Accelerometer-to-synth mapping with simulated sensor data | T2 Arduino + Pd instrument |
+| [Digital mixer](projects/digital-mixer/2026) | Gain, EQ, constant-power pan, mute/solo, aux buses, metering | T3 Pd exam mixer |
+| [Granular synthesis](projects/granular-synthesis/2026) | Windowed grains, interpolation, transposition, stereo spread | T3 Pd exam sampler |
+| [Quadraphonic spatialization](projects/quadraphonic-spatialization/2026) | Four-speaker pair-wise constant-power panning | T3 Pd four-speaker exam patch |
+| [Phase vocoder](projects/phase-vocoder/2026) | STFT, phase propagation, time stretching | T3 MSP pfft phase vocoder |
+| [Channel vocoder](projects/channel-vocoder/2026) | Band-pass filter banks, envelope following | T3 MSP channel vocoder |
 
-## Next steps
+The archive README maps each project to the exact patches it is based on.
 
-- Execute all tests and correct failures.
-- Publish reproducible demonstration media and measured results.
-- Review historical source authorship and compare original and modern implementations.
-- Improve documentation, dependency management and continuous integration.
-- Explore real-time processing and physical sensor integration where appropriate.
+## Run everything locally
+
+```sh
+pip install "numpy>=1.24" "scipy>=1.10"     # plus FFmpeg for the video checks
+scripts/check_all.sh
+```
+
+The script runs 65 tests across 11 suites, renders 13 demo WAV files into `build/`, checks them
+with media-qa and regenerates the patch inventory. Each project can also be tested on its own with
+`python -m unittest -v` inside its folder.
+
+## Authorship
+
+- The patches in `archive/` are my coursework. Teachers' lesson patches and classmates' work were
+  left out; the files that are adapted from tutorials or were shared with classmates are listed
+  in the archive README.
+- The Python code in `projects/` and `tools/` was written in 2026 with AI assistance, under my
+  direction and with automated tests. It is a new implementation, not a numerical port of the
+  patches.
+- Known limitations are listed in each project's README.
 
 [Professional profile](https://github.com/jomagalo74)

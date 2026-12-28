@@ -6,4 +6,12 @@ The controller maps normalized X acceleration to a quantized minor-pentatonic pi
 
 Install with `pip install -r requirements.txt`. Run `python -m unittest -v` for tests and `python demo.py` for a synthetic gesture-driven WAV. Sensor rows represent equally spaced samples at the specified control rate, with each axis in normalized units [-1,1]. 
 
-Limitations: no physical sensor calibration, serial/MIDI/OSC integration, live audio, or hardware validation. The gesture mapping is a new design choice, not a claim about the original instrument. Tests have not been executed in this publication session. Historical comparison and author review remain pending.
+Limitations: no physical sensor calibration, serial/MIDI/OSC integration, live audio, or hardware validation. The gesture mapping is a new design choice, not a claim about the original instrument. Author review remains pending.
+
+## Validation
+
+The unit tests in this folder run in [continuous integration](../../../.github/workflows/ci.yml) on every push; the demo output is also rendered there and checked with [`tools/media-qa`](../../../tools/media-qa) (format, clipping, DC offset, dropouts).
+
+## Historical source
+
+Original coursework this prototype is based on: [`accelerometer/`](../../../archive/T2-2009-10/linguaggi-di-programmazione/accelerometer/). See the [archive](../../../archive) for context.

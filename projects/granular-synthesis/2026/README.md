@@ -10,4 +10,12 @@ Install NumPy and run `python -m unittest -v` in this directory. Use `render(sou
 
 ## Limitations
 
-Offline only; no live recording, GUI, anti-aliasing for upward pitch shifts, or historical patch equivalence claim. Original patch is not redistributed pending attribution and embedded audio review. Tests are supplied but execution of this published revision is not yet verified. AI-assisted code awaits José's review.
+Offline only; no live recording, GUI, anti-aliasing for upward pitch shifts, or historical patch equivalence claim. The original patch is now published in the archive with its embedded audio tables removed. AI-assisted code awaits José's review.
+
+## Validation
+
+The unit tests in this folder run in [continuous integration](../../../.github/workflows/ci.yml) on every push.
+
+## Historical source
+
+Original coursework this prototype is based on: [`synth.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/synth.pd). See the [archive](../../../archive) for context.

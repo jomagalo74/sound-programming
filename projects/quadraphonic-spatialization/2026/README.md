@@ -10,4 +10,12 @@ Install dependencies with `pip install -r requirements.txt`. Run `python -m unit
 
 ## Limitations
 
-Offline amplitude panning only; no room correction, distance model, HRTF, real-time interface or speaker calibration. WAV channel order is defined by this project, not guaranteed by playback software. Tests are included but have not been executed in this publication session. Historical source attribution and runtime comparison remain pending.
+Offline amplitude panning only; no room correction, distance model, HRTF, real-time interface or speaker calibration. WAV channel order is defined by this project, not guaranteed by playback software. Runtime comparison with the original patch remains pending.
+
+## Validation
+
+The unit tests in this folder run in [continuous integration](../../../.github/workflows/ci.yml) on every push; the demo output is also rendered there and checked with [`tools/media-qa`](../../../tools/media-qa) (format, clipping, DC offset, dropouts).
+
+## Historical source
+
+Original coursework this prototype is based on: [`01_Garcia_Spazializzazione 4 casse.pd`](../../../archive/T3-2010-11/elaborazione-numerica-2/exam/01_Garcia_Spazializzazione%204%20casse.pd). See the [archive](../../../archive) for context.
