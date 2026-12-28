@@ -14,7 +14,7 @@ A machine-generated object inventory for every file is in [INVENTORY.md](INVENTO
 | T2 2009–10 | Elaborazione numerica I | [`T2-2009-10/elaborazione-numerica-1`](T2-2009-10/elaborazione-numerica-1) | 43 | Pd fundamentals, additive synthesis, aleatoric melodies, delay/feedback, sound freeze, sample scratching |
 | T2 2009–10 | Informatica musicale II | [`T2-2009-10/informatica-musicale-2`](T2-2009-10/informatica-musicale-2) | 25 | FIR/IIR, one-pole, biquad, all-pass, comb and flanger filters built from delay lines in MSP; AM/FM studies |
 | T2 2009–10 | Composizione II | [`T2-2009-10/composizione-2`](T2-2009-10/composizione-2) | 1 | Parametric band-pass patch |
-| T2 2009–10 | Linguaggi di programmazione | [`T2-2009-10/linguaggi-di-programmazione`](T2-2009-10/linguaggi-di-programmazione) | 18 | **Digibass** (group project): Arduino accelerometer controller driving a Pd synth and mixer; looping sampler for live performance |
+| T2 2009–10 | Linguaggi di programmazione | [`T2-2009-10/linguaggi-di-programmazione`](T2-2009-10/linguaggi-di-programmazione) | 18 | **Digibass**: Arduino accelerometer controller driving a Pd synth and mixer; looping sampler for live performance |
 | T3 2010–11 | Elaborazione numerica II | [`T3-2010-11/elaborazione-numerica-2`](T3-2010-11/elaborazione-numerica-2) | 22 | **Exam project**: modular Pd mixer (channel strips, 3-band EQ, mute/solo, pan, master), granular sampler and four-speaker spatialization (group work) |
 | T3 2010–11 | Informatica III | [`T3-2010-11/informatica-3`](T3-2010-11/informatica-3) | 17 | Spectral processing in MSP: FFT filtering, windowing, phase vocoder, channel vocoder, harmonizer, sample-and-hold |
 | T3 2010–11 | Composizione 3 | [`T3-2010-11/composizione-3`](T3-2010-11/composizione-3) | 1 | Convolution of rhythmic material with noise |
@@ -39,7 +39,7 @@ Pd patches.
 
 ## What was selected and changed
 
-- Only the author's own study and exam folders are included, plus the group projects he took
+- Only the author's own study and exam folders are included, plus the group work he took
   part in (marked below). Teachers' lesson patches and classmates' own exam patches present in
   the personal archive were left out. The `studio` folders are personal studies and experiments
   written while learning each topic.
@@ -63,7 +63,7 @@ These files are included but are not entirely individual original work:
 | `T3-2010-11/informatica-3/studio/Sah.maxpat` | personal study based on the Max help file for `sah~` |
 | `T3-2010-11/elaborazione-numerica-2/studio/spazializzazionejm.pd` | four-speaker spatialization: group work |
 | `T3-2010-11/elaborazione-numerica-2/exam/01_Garcia_Spazializzazione 4 casse.pd` | four-speaker spatialization: group work |
-| `T2-2009-10/linguaggi-di-programmazione/accelerometer/` (whole folder) | Digibass: group project; `chelli.pd` shared with a classmate |
+| `T2-2009-10/linguaggi-di-programmazione/accelerometer/chelli.pd` | shared with a classmate |
 
 ## Opening the patches
 

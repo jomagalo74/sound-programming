@@ -31,7 +31,7 @@ inventory matches the patches.
 | --- | --- | --- |
 | [Digital filters](projects/digital-filters/2026) | Butterworth SOS filters, peaking EQ, frequency response | T2 Max FIR/IIR/biquad filters |
 | [Sound freeze](projects/sound-freeze/2026) | Granular and spectral freeze | T2 Pd freeze patches |
-| [Digibass](projects/digibass/2026) | Accelerometer-to-synth mapping with simulated sensor data | T2 Arduino + Pd instrument (group project) |
+| [Digibass](projects/digibass/2026) | Accelerometer-to-synth mapping with simulated sensor data | T2 Arduino + Pd instrument |
 | [Digital mixer](projects/digital-mixer/2026) | Gain, EQ, constant-power pan, mute/solo, aux buses, metering | T3 Pd exam mixer |
 | [Granular synthesis](projects/granular-synthesis/2026) | Windowed grains, interpolation, transposition, stereo spread | T3 Pd exam sampler |
 | [Quadraphonic spatialization](projects/quadraphonic-spatialization/2026) | Four-speaker pair-wise constant-power panning | T3 Pd four-speaker patch (group work) |
@@ -53,9 +53,10 @@ with media-qa and regenerates the patch inventory. Each project can also be test
 
 ## Authorship
 
-- The patches in `archive/` are my coursework: personal studies, exams and two group projects
-  (Digibass and the four-speaker spatialization). Teachers' lesson patches and classmates' own
-  work were left out; group work and files adapted from tutorials are listed in the archive README.
+- The patches in `archive/` are my coursework: personal studies, exams, the Digibass instrument
+  and one group project (the four-speaker spatialization). Teachers' lesson patches and
+  classmates' own work were left out; group work and files adapted from tutorials are listed in
+  the archive README.
 - The Python code in `projects/` and `tools/` was written in 2026 with AI assistance, under my
   direction and with automated tests. It is a new implementation, not a numerical port of the
   patches.
