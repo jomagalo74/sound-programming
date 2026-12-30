@@ -23,6 +23,17 @@ class GranularTests(unittest.TestCase):
         y=render(x,fs,.2,grain_ms=200,density=1,semitones=12,jitter=0,spread=0)
         peak=np.argmax(abs(np.fft.rfft(y[:,0])))*fs/len(y)
         self.assertAlmostEqual(peak,400,delta=5)
+    def test_end_has_no_click(self):
+        fs=48000; x=.5*np.sin(2*np.pi*220*np.arange(fs)/fs)
+        for density in (5,30,100,1000):
+            for seed in range(5):
+                y=render(x,fs,.5,density=density,seed=seed)
+                self.assertLess(np.max(np.abs(y[-1])),1e-6)
+                self.assertLess(np.max(np.abs(y[-48:])),.05)
+    def test_complete_grain_is_not_faded(self):
+        fs=8000; g=1600
+        y=render(np.ones(fs),fs,.2,grain_ms=200,density=1,spread=0)
+        np.testing.assert_allclose(y[:,0],np.hanning(g)*np.sqrt(.5),atol=1e-12)
     def test_invalid(self):
         with self.assertRaises(ValueError): render([1,2],8000,.1,density=0)
         with self.assertRaises(ValueError): render([1,float('nan')],8000,.1)

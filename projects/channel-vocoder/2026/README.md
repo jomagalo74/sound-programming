@@ -10,7 +10,7 @@ Install dependencies with `pip install -r requirements.txt`, then run `python -m
 
 ## Limitations
 
-Offline causal processing with filter startup transients; no live interface, unvoiced excitation detector, calibrated filter-bank reconstruction or limiter. Author review remains pending. AI-assisted implementation awaits José's review.
+Offline causal processing with filter startup transients; no live interface, unvoiced excitation detector, calibrated filter-bank reconstruction or limiter.
 
 ## Validation
 

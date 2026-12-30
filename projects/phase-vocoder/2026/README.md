@@ -8,7 +8,7 @@ Uses Hann-window STFT, fractional analysis-frame interpolation, unwrapped phase 
 Install with `pip install -r requirements.txt`; run `python -m unittest -v`. Call `stretch(signal, factor, n_fft=2048, hop=512)`. Factor 2 doubles duration; 0.5 halves it. Run `python demo.py` to generate synthetic original and stretched WAV files.
 
 ## Limitations
-Offline, mono, constant stretch factor. No transient preservation, phase locking, formant correction or real-time processing. Percussive material may smear. Author review remains pending.
+Offline, mono, constant stretch factor. No transient preservation, phase locking, formant correction or real-time processing. Percussive material may smear.
 
 ## Validation
 
