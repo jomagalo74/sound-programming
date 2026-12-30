@@ -1,3 +1,5 @@
+import contextlib
+import io
 import shutil
 import subprocess
 import tempfile
@@ -60,6 +62,19 @@ class AudioChecks(unittest.TestCase):
             self.assertEqual(qa.main([str(p), "--expect-rate", str(SR), "--expect-channels", "4"]), 0)
 
 
+    def test_unreadable_file_does_not_stop_the_batch(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad, good = Path(d) / "bad.wav", Path(d) / "good.wav"
+            bad.write_bytes(b"not a wav file")
+            wavfile.write(good, SR, tone().astype(np.float32))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = qa.main([str(bad), str(Path(d) / "missing.wav"), str(good)])
+            self.assertEqual(code, 1)
+            self.assertEqual([ln[:4] for ln in out.getvalue().splitlines() if ln[:4].strip()],
+                             ["FAIL", "FAIL", "PASS"])
+
+
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg not installed")
 class VideoChecks(unittest.TestCase):
     def render(self, path, audio_seconds):
@@ -84,6 +99,19 @@ class VideoChecks(unittest.TestCase):
             r = qa.probe_video(p)
             self.assertLess(r["av_duration_delta_s"], -0.5)
             self.assertTrue(any("duration" in m for m in qa.video_failures(r)))
+
+
+    def test_audio_only_and_broken_containers(self):
+        with tempfile.TemporaryDirectory() as d:
+            p, bad = Path(d) / "tone.m4a", Path(d) / "bad.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "sine=frequency=440:sample_rate=48000:duration=1", "-c:a", "aac", str(p)], check=True)
+            bad.write_bytes(b"not a video")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(qa.main([str(bad), str(p)]), 1)
+            self.assertIn("audio only: aac, 48000 Hz, 1 ch", out.getvalue())
+            self.assertNotIn("None", out.getvalue())
 
 
 if __name__ == "__main__":

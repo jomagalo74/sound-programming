@@ -14,6 +14,8 @@ from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+# Checked against the class names registered in the Pure Data 0.57 source. "cnv", "hdl" and "vdl"
+# are native GUI names; "graph" is the box Pd saves around arrays.
 PD_VANILLA = set("""
 abs abs~ adc~ append array atan atan2 bang bang~ bendin bendout biquad~ block~ bng bob~ bonk~ bp~
 catch~ change clip clip~ clone cos cos~ cpole~ cputime ctlin ctlout czero~ czero_rev~ dac~ dbtopow
@@ -27,8 +29,11 @@ receive receive~ r r~ rfft~ rifft~ rmstodb rmstodb~ route rpole~ rsqrt~ rzero~ r
 samplerate~ savepanel select sel send send~ set setsize sig~ sigmund~ snapshot~ soundfiler spigot sqrt
 sqrt~ struct swap switch~ symbol sysexin t tabosc4~ tabplay~ tabread tabread~ tabread4~ tabreceive~
 tabsend~ tabwrite tabwrite~ table tan tgl text textfile threshold~ throw~ timer toggle touchin touchout
-trigger unpack until value v vcf~ vd~ vline~ vradio vsl vslider vsnapshot~ vu wrap wrap~ writesf~ xbendin
-xbendout xnotein ctlin cnv hdl vdl comport moocow
+trigger unpack until value v vcf~ vd~ vline~ vradio vsl vslider vsnapshot~ vu wrap wrap~ writesf~
+cnv hdl vdl rdb radiobut radiobutton my_canvas my_numbox
+b graph tabread4 stripnote polytouchout midirealtimein sin print~ slop~ lrshift~ loop~ pd~ pique savestate
+pdcontrol trace bag choice fudiformat fudiparse oscformat oscparse drawcurve drawpolygon drawsymbol drawtext
+element scalar stdout
 + - * / ** == != > < >= <= & && | || % << >> +~ -~ *~ /~ >~ <~ ==~ !=~
 """.split())
 
