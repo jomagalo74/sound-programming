@@ -115,9 +115,11 @@ def probe_video(path: str | Path) -> dict:
     exe = shutil.which("ffprobe")
     if not exe:
         raise RuntimeError("ffprobe not found on PATH")
-    out = subprocess.run([exe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
-                         capture_output=True, text=True, check=True).stdout
-    info = json.loads(out)
+    run = subprocess.run([exe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+                         capture_output=True, text=True)
+    if run.returncode:
+        raise ValueError(f"ffprobe: {run.stderr.strip() or 'unreadable file'}")
+    info = json.loads(run.stdout)
     streams = info.get("streams", [])
     v = next((s for s in streams if s.get("codec_type") == "video"), None)
     a = next((s for s in streams if s.get("codec_type") == "audio"), None)
@@ -167,33 +169,53 @@ def video_failures(r: dict, expect_fps=None, expect_size=None, require_audio=Fal
 AUDIO_EXT = {".wav", ".wave"}
 
 
+def _media_summary(r: dict) -> str:
+    v, a = r["video"], r["audio"]
+    if v:
+        text = f"{v['width']}x{v['height']} @ {v['fps']} fps"
+        delta = r.get("av_duration_delta_s")
+        return text + (f", A/V delta {delta} s" if delta is not None else "")
+    if a:
+        seconds = a["duration_s"] if a["duration_s"] is not None else r["container_duration_s"]
+        return f"audio only: {a['codec']}, {a['sample_rate']} Hz, {a['channels']} ch, {seconds} s"
+    return "no audio or video streams"
+
+
+def _check(path: str, a: argparse.Namespace) -> tuple[dict, list[str], str]:
+    if Path(path).suffix.lower() in AUDIO_EXT:
+        r = check_audio_file(path)
+        fails = audio_failures(r, a.expect_rate, a.expect_channels, a.max_peak_dbfs,
+                               max_dropout_s=a.max_dropout, allow_silent=a.allow_silent)
+        return r, fails, f"{r['sample_rate']} Hz, {r['channels']} ch, {r['duration_s']} s, peak {r['peak_dbfs']} dBFS"
+    r = probe_video(path)
+    fails = video_failures(r, a.expect_fps, a.expect_size, a.require_audio, a.max_av_delta)
+    return r, fails, _media_summary(r)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Technical QA for audio and video files.")
-    ap.add_argument("files", nargs="+")
-    ap.add_argument("--expect-rate", type=int)
-    ap.add_argument("--expect-channels", type=int)
-    ap.add_argument("--max-peak-dbfs", type=float, default=-0.1)
+    ap.add_argument("files", nargs="+", help="WAV files, or video files readable by ffprobe")
+    ap.add_argument("--expect-rate", type=int, help="required WAV sample rate, Hz")
+    ap.add_argument("--expect-channels", type=int, help="required WAV channel count")
+    ap.add_argument("--max-peak-dbfs", type=float, default=-0.1,
+                    help="highest allowed WAV sample peak (default: %(default)s)")
     ap.add_argument("--max-dropout", type=float, help="longest allowed internal silence, seconds")
-    ap.add_argument("--allow-silent", action="store_true")
-    ap.add_argument("--expect-fps", type=float)
-    ap.add_argument("--expect-size", type=lambda s: tuple(int(v) for v in s.lower().split("x")), help="WxH")
-    ap.add_argument("--require-audio", action="store_true")
-    ap.add_argument("--max-av-delta", type=float, default=0.05)
+    ap.add_argument("--allow-silent", action="store_true", help="do not fail silent WAV files")
+    ap.add_argument("--expect-fps", type=float, help="required video frame rate")
+    ap.add_argument("--expect-size", type=lambda s: tuple(int(v) for v in s.lower().split("x")), help="required video resolution, WxH")
+    ap.add_argument("--require-audio", action="store_true", help="fail videos without an audio stream")
+    ap.add_argument("--max-av-delta", type=float, default=0.05,
+                    help="largest allowed audio/video duration or start difference, seconds (default: %(default)s)")
     ap.add_argument("--json", action="store_true", help="print full JSON reports")
     a = ap.parse_args(argv)
     failed = 0
     reports = []
     for path in a.files:
-        if Path(path).suffix.lower() in AUDIO_EXT:
-            r = check_audio_file(path)
-            fails = audio_failures(r, a.expect_rate, a.expect_channels, a.max_peak_dbfs,
-                                   max_dropout_s=a.max_dropout, allow_silent=a.allow_silent)
-            summary = f"{r['sample_rate']} Hz, {r['channels']} ch, {r['duration_s']} s, peak {r['peak_dbfs']} dBFS"
-        else:
-            r = probe_video(path)
-            fails = video_failures(r, a.expect_fps, a.expect_size, a.require_audio, a.max_av_delta)
-            vv = r.get("video") or {}
-            summary = f"{vv.get('width')}x{vv.get('height')} @ {vv.get('fps')} fps, A/V delta {r.get('av_duration_delta_s')} s"
+        try:
+            r, fails, summary = _check(path, a)
+        except Exception as exc:  # one bad file fails, the rest of the batch still runs
+            r = {"path": str(path), "error": f"{type(exc).__name__}: {exc}"}
+            fails, summary = [r["error"]], "could not be read"
         r["failures"] = fails
         reports.append(r)
         failed += bool(fails)

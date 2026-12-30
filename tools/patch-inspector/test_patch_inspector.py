@@ -66,6 +66,13 @@ class PatchInspectorTest(unittest.TestCase):
         self.assertIn("cycle", r.unresolved)    # Max object name used in Pd
         self.assertTrue(any("44100" in w for w in r.warnings))
 
+    def test_pd_native_and_external_names(self):
+        names = ["cnv", "hdl", "vdl", "b", "tabread4", "stripnote", "comport", "sendOSC"]
+        text = "#N canvas 0 0 100 100 12;\n" + "".join(f"#X obj 10 10 {n};\n" for n in names)
+        text += "#N canvas 0 0 100 100 (subpatch) 0;\n#X restore 10 40 graph;\n"
+        r = pi.inspect(self.write("names.pd", text))
+        self.assertEqual(r.unresolved, ["comport", "sendOSC"])
+
     def test_maxpat_nested(self):
         r = pi.inspect(self.write("a.maxpat", json.dumps(MAXPAT)))
         self.assertIsNone(r.error)

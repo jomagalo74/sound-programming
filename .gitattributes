@@ -1,0 +1,3 @@
+# Keep the historical patches out of GitHub's language statistics.
+archive/** linguist-vendored
+*.wav binary

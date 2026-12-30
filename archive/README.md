@@ -65,6 +65,11 @@ These files are included but are not entirely individual original work:
 | `T3-2010-11/elaborazione-numerica-2/exam/01_Garcia_Spazializzazione 4 casse.pd` | four-speaker spatialization: group work |
 | `T2-2009-10/linguaggi-di-programmazione/accelerometer/chelli.pd` | shared with a classmate |
 
+## License
+
+The repository's MIT License does not cover this folder. The patches are published for reference;
+several are group work or adapted from tutorials (see the provenance notes above).
+
 ## Opening the patches
 
 - Pure Data: Pd vanilla 0.5x opens all `.pd` files. Some use externals of the time

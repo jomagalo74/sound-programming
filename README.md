@@ -53,7 +53,7 @@ pip install "numpy>=1.24" "scipy>=1.10"     # plus FFmpeg for the video checks
 scripts/check_all.sh
 ```
 
-The script runs 67 tests across 11 suites, renders 15 demo WAV files into `build/`, checks them
+The script runs 70 tests across 11 suites, renders 15 demo WAV files into `build/`, checks them
 with media-qa and regenerates the patch inventory. To run only the tests, use
 `python -m unittest` from the root (all suites) or inside a project folder (that suite).
 
@@ -67,5 +67,11 @@ with media-qa and regenerates the patch inventory. To run only the tests, use
   direction and with automated tests. It is a new implementation, not a numerical port of the
   patches.
 - Known limitations are listed in each project's README.
+
+## License
+
+The Python code, scripts and audio examples are under the [MIT License](LICENSE). The patches in
+`archive/` are **not** covered: some are group work or adapted from tutorials, so they are published
+for reference only.
 
 [Professional profile](https://github.com/jomagalo74)
